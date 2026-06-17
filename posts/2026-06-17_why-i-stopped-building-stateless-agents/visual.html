@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State vs Stateless</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  #linkedin-card { overflow: hidden; }
+
+  * { box-sizing: border-box; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .sans { font-family: 'Inter', sans-serif; }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .scan-line {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+  }
+
+  .glow-blue { text-shadow: 0 0 20px rgba(96, 165, 250, 0.6); }
+  .glow-red { text-shadow: 0 0 20px rgba(248, 113, 113, 0.6); }
+  .glow-green { text-shadow: 0 0 15px rgba(74, 222, 128, 0.5); }
+  .glow-amber { text-shadow: 0 0 15px rgba(251, 191, 36, 0.5); }
+
+  .terminal-border {
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.1), inset 0 0 20px rgba(0,0,0,0.2);
+  }
+
+  .terminal-border-red {
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    box-shadow: 0 0 20px rgba(248, 113, 113, 0.1), inset 0 0 20px rgba(0,0,0,0.2);
+  }
+
+  .terminal-border-green {
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.08), inset 0 0 20px rgba(0,0,0,0.2);
+  }
+
+  .terminal-border-amber {
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.1), inset 0 0 20px rgba(0,0,0,0.2);
+  }
+
+  .nav-btn {
+    background: rgba(96, 165, 250, 0.1);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    color: rgba(96, 165, 250, 0.8);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover {
+    background: rgba(96, 165, 250, 0.2);
+    border-color: rgba(96, 165, 250, 0.6);
+    color: #60a5fa;
+  }
+
+  .bar-fill {
+    transition: width 0.8s ease;
+  }
+
+  .connector-line {
+    position: absolute;
+    background: rgba(96, 165, 250, 0.4);
+  }
+
+  .decision-node {
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 15px rgba(96, 165, 250, 0.1);
+  }
+
+  .decision-node-amber {
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.08);
+  }
+
+  .decision-node-green {
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.08);
+  }
+
+  .decision-node-red {
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 15px rgba(248, 113, 113, 0.08);
+  }
+</style>
+</head>
+<body>
+<div id="linkedin-card" style="width:1080px;height:1080px;background:#050d1a;position:relative;">
+
+  <!-- ═══════════════════════════════════════════════════════ SLIDE 1 -->
+  <div data-slide="1" style="width:1080px;height:1080px;display:flex;flex-direction:column;position:relative;" class="blueprint-grid scan-line">
+
+    <!-- Header bar -->
+    <div style="padding: 32px 48px 0; display:flex; align-items:center; justify-content:space-between;">
+      <div class="mono" style="color: rgba(96,165,250,0.5); font-size:11px; letter-spacing:0.2em;">
+        AGENT_ARCHITECTURE.ANALYSIS // 01
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#f87171;box-shadow:0 0 8px #f87171;"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px #fbbf24;"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;"></div>
+      </div>
+    </div>
+
+    <!-- Title block -->
+    <div style="padding: 36px 48px 0;">
+      <div class="mono" style="color: rgba(96,165,250,0.4); font-size:12px; letter-spacing:0.3em; margin-bottom:8px;">
+        &gt; PROMISE_VS_REALITY
+      </div>
+      <div class="sans" style="font-size:52px; font-weight:900; line-height:1.0; color:#f8fafc; letter-spacing:-2px;">
+        Stateless
+      </div>
+      <div class="sans" style="font-size:52px; font-weight:900; line-height:1.0; color:#60a5fa; letter-spacing:-2px;" >
+        Agents<span style="color:rgba(96,165,250,0.3);">_</span>
+      </div>
+      <div class="sans" style="font-size:18px; font-weight:400; color:rgba(248,250,252,0.45); margin-top:10px; letter-spacing:0.02em;">
+        What the textbook promises vs. what you actually ship
+      </div>
+    </div>
+
+    <!-- Two column grid -->
+    <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:20px; padding: 24px 48px 32px; align-items:stretch;">
+
+      <!-- PROMISE column -->
+      <div class="terminal-border-green" style="border-radius:8px; padding:28px; display:flex; flex-direction:column; background: rgba(4,120,87,0.06);">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <div style="width:28px;height:28px;border-radius:4px;background:rgba(74,222,128,0.15);display:flex;align-items:center;justify-content:center;">
+            <span style="color:#4ade80;font-size:14px;">✦</span>
+          </div>
+          <span class="mono" style="color:#4ade80;font-size:13px;font-weight:600;letter-spacing:0.15em;">THE PROMISE</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,0.2);border:1.5px solid #4ade80;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+              <span style="color:#4ade80;font-size:10px;font-weight:700;">✓</span>
+            </div>
+            <div>
+              <div class="sans" style="color:#f8fafc;font-size:15px;font-weight:600;">Infinitely scalable</div>
+              <div class="mono" style="color:rgba(248,250,252,0.4);font-size:11px;margin-top:2px;">Spin up 1000 instances, zero shared state</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,0.2);border:1.5px solid #4ade80;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+              <span style="color:#4ade80;font-size:10px;font-weight:700;">✓</span>
+            </div>
+            <div>
+              <div class="sans" style="color:#f8fafc;font-size:15px;font-weight:600;">No memory debt</div>
+              <div class="mono" style="color:rgba(248,250,252,0.4);font-size:11px;margin-top:2px;">Each call is pure, isolated, clean</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,0.2);border:1.5px solid #4ade80;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+              <span style="color:#4ade80;font-size:10px;font-weight:700;">✓</span>
+            </div>
+            <div>
+              <div class="sans" style="color:#f8fafc;font-size:15px;font-weight:600;">Fine-grained control</div>
+              <div class="mono" style="color:rgba(248,250,252,0.4);font-size:11px;margin-top:2px;">Predictable I/O, easy to test</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(74,222,128,0.2);border:1.5px solid #4ade80;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+              <span style="color:#4ade80;font-size:10px;font-weight:700;">✓</span>
+            </div>
+            <div>
+              <div class="sans" style="color:#f8fafc;font-size:15px;font-weight:600;">Cloud-native ready</div>
+              <div class="mono" style="color:rgba(248,250,252,0.4);font-size:11px;margin-top:2px;">Fits every serverless pattern perfectly</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;padding:10px 14px;background:rgba(74,222,128,0.06);border-radius:6px;border:1px solid rgba(74,222,128,0.15);">
+          <div class="mono" style="color:rgba(74,222,128,0.7);font-size:10px;letter-spacing:0.1em;">VERDICT ON PAPER</div>
+          <div class="sans" style="color:#4ade80;font-size:13px;font-weight:600;margin-top:2px;">Architects love it</div>
+        </div>
+      </div>
+
+      <!-- REALITY column -->
+      <div class="terminal-border-red" style="border-radius:8px; padding:28px; display:flex; flex-direction:column; background: rgba(127,29,29,0.06);">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <div style="width:28px;height:28px;border-radius:4px;background:rgba(248,113,113,0.15);display:flex;align-items:center;justify-content:center;">
+            <span style="color:#f87171;font-size:14px;">⚡</span>
+          </div>
+          <span class="mono" style="color:#f87171;font-size:13px;font-weight:600;letter-spacing:0.15em;">THE REALITY</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(248,113,113,0.2);border:1.5px solid #f87171;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+              <span style="color:#f87171;font-size:12px;font-weight:700;line-height:1;">✕</span>
+            </div>
+            <div>
+              <div class="sans" style="color:#f8fafc;font-size:15px;font-weight:600;">Context re-injected every call</div>
+              <div class="mono" style="color:rgba(248,250,252,0.4);font-size:11px;margin-top:2px;">Prompts bloat, token costs skyrocket</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(248,113,113,0.2);border:1.5px solid #f87171;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+              <span style="color:#f87171;font-size:12px;font-weight:700;line-height:1;">✕</span>
+            </div>
+            <div>
+              <div class="sans" style="color:#f8fafc;font-size:15px;font-weight:600;">State duplicated everywhere</div>
+              <div class="mono" style="color:rgba(248,250,252,0.4);font-size:11px;margin-top:2px;">It's not gone — it's just hidden in prompts</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(248,113,113,0.2);border:1.5px solid #f87171;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+              <span style="color:#f87171;font-size:12px;font-weight:700;line-height:1;">✕</span>
+            </div>
+            <div>
+              <div class="sans" style="color:#f8fafc;font-size:15px;font-weight:600;">No continuity = broken reasoning</div>
+              <div class="mono" style="color:rgba(248,250,252,0.4);font-size:11px;margin-top:2px;">Agent relearns the same things repeatedly</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(248,113,113,0.2);border:1.5px solid #f87171;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+              <span style="color:#f87171;font-size:12px;font-weight:700;line-height:1;">✕</span>
+            </div>
+            <div>
+              <div class="sans" style="color:#f8fafc;font-size:15px;font-weight:600;">System gets slower, not faster</div>
+              <div class="mono" style="color:rgba(248,250,252,0.4);font-size:11px;margin-top:2px;">Overhead compounds with each interaction</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;padding:10px 14px;background:rgba(248,113,113,0.06);border-radius:6px;border:1px solid rgba(248,113,113,0.15);">
+          <div class="mono" style="color:rgba(248,113,113,0.7);font-size:10px;letter-spacing:0.1em;">VERDICT IN PRODUCTION</div>
+          <div class="sans" style="color:#f87171;font-size:13px;font-weight:600;margin-top:2px;">Engineers suffer in silence</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="padding: 0 48px 28px; display:flex; align-items:center; justify-content:space-between;">
+      <div class="mono" style="color:rgba(96,165,250,0.35);font-size:10px;letter-spacing:0.15em;">
+        STATELESSNESS IS A PREMATURE OPTIMIZATION
+      </div>
+      <!-- Nav -->
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="mono" style="color:rgba(96,165,250,0.5);font-size:13px;">1 / 4</div>
+        <button class="nav-btn mono" style="padding:6px 14px;border-radius:4px;font-size:12px;" onclick="showSlide(2)">NEXT →</button>
+      </div>
+    </div>
+
+    <!-- Decorative circuit lines -->
+    <div style="position:absolute;top:0;right:0;width:200px;height:200px;opacity:0.06;pointer-events:none;">
+      <svg width="200" height="200" fill="none">
+        <circle cx="180" cy="20" r="60" stroke="#60a5fa" stroke-width="1"/>
+        <circle cx="180" cy="20" r="40" stroke="#60a5fa" stroke-width="0.5"/>
+        <line x1="180" y1="20" x2="0" y2="200" stroke="#60a5fa" stroke-width="0.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ SLIDE 2 -->
+  <div data-slide="2" style="width:1080px;height:1080px;display:none;flex-direction:column;position:relative;background:#050d1a;" class="blueprint-grid scan-line">
+
+    <!-- Header -->
+    <div style="padding: 32px 48px 0; display:flex; align-items:center; justify-content:space-between;">
+      <div class="mono" style="color: rgba(96,165,250,0.5); font-size:11px; letter-spacing:0.2em;">
+        AGENT_ARCHITECTURE.ANALYSIS // 02
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#f87171;box-shadow:0 0 8px #f87171;"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px #fbbf24;"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;"></div>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <div style="padding: 28px 48px 0;">
+      <div class="mono" style="color: rgba(251,191,36,0.5); font-size:12px; letter-spacing:0.3em; margin-bottom:6px;">&gt; CASE_STUDY :: OBSIDIAN_BRAIN_BOT</div>
+      <div class="sans" style="font-size:44px; font-weight:900; line-height:1.05; color:#f8fafc; letter-spacing:-1.5px;">
+        When Memory <span style="color:#fbbf24;">Won</span>
+      </div>
+      <div class="sans" style="font-size:16px; color:rgba(248,250,252,0.4); margin-top:6px; font-weight:400;">
+        Before vs. after adding stateful memory to a personal knowledge agent
+      </div>
+    </div>
+
+    <!-- Metrics grid -->
+    <div style="flex:1; padding:24px 48px 0; display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px;">
+
+      <!-- Token Usage -->
+      <div style="border-radius:8px;padding:22px;background:rgba(10,20,40,0.8);border:1px solid rgba(96,165,250,0.15);display:flex;flex-direction:column;">
+        <div class="mono" style="color:rgba(96,165,250,0.6);font-size:10px;letter-spacing:0.2em;margin-bottom:16px;">TOKEN USAGE / CALL</div>
+
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mono" style="color:rgba(248,113,113,0.8);font-size:11px;">STATELESS</span>
+            <span class="mono" style="color:#f87171;font-size:16px;font-weight:700;">~8,200</span>
+          </div>
+          <div style="height:10px;background:rgba(248,113,113,0.1);border-radius:3px;overflow:hidden;border:1px solid rgba(248,113,113,0.2);">
+            <div style="height:100%;width:100%;background:linear-gradient(90deg,#dc2626,#f87171);border-radius:3px;"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mono" style="color:rgba(74,222,128,0.8);font-size:11px;">STATEFUL</span>
+            <span class="mono" style="color:#4ade80;font-size:16px;font-weight:700;">~2,100</span>
+          </div>
+          <div style="height:10px;background:rgba(74,222,128,0.1);border-radius:3px;overflow:hidden;border:1px solid rgba(74,222,128,0.2);">
+            <div style="height:100%;width:25.6%;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:3px;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:10px;background:rgba(74,222,128,0.06);border-radius:5px;border:1px solid rgba(74,222,128,0.15);text-align:center;">
+          <div class="mono" style="color:#4ade80;font-size:18px;font-weight:700;">−74%</div>
+          <div class="mono" style="color:rgba(74,222,128,0.6);font-size:9px;letter-spacing:0.1em;">REDUCTION</div>
+        </div>
+      </div>
+
+      <!-- Latency -->
+      <div style="border-radius:8px;padding:22px;background:rgba(10,20,40,0.8);border:1px solid rgba(96,165,250,0.15);display:flex;flex-direction:column;">
+        <div class="mono" style="color:rgba(96,165,250,0.6);font-size:10px;letter-spacing:0.2em;margin-bottom:16px;">AVG RESPONSE LATENCY</div>
+
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mono" style="color:rgba(248,113,113,0.8);font-size:11px;">STATELESS</span>
+            <span class="mono" style="color:#f87171;font-size:16px;font-weight:700;">4.8s</span>
+          </div>
+          <div style="height:10px;background:rgba(248,113,113,0.1);border-radius:3px;overflow:hidden;border:1px solid rgba(248,113,113,0.2);">
+            <div style="height:100%;width:100%;background:linear-gradient(90deg,#dc2626,#f87171);border-radius:3px;"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mono" style="color:rgba(74,222,128,0.8);font-size:11px;">STATEFUL</span>
+            <span class="mono" style="color:#4ade80;font-size:16px;font-weight:700;">1.6s</span>
+          </div>
+          <div style="height:10px;background:rgba(74,222,128,0.1);border-radius:3px;overflow:hidden;border:1px solid rgba(74,222,128,0.2);">
+            <div style="height:100%;width:33%;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:3px;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:10px;background:rgba(74,222,128,0.06);border-radius:5px;border:1px solid rgba(74,222,128,0.15);text-align:center;">
+          <div class="mono" style="color:#4ade80;font-size:18px;font-weight:700;">3× faster</div>
+          <div class="mono" style="color:rgba(74,222,128,0.6);font-size:9px;letter-spacing:0.1em;">IMPROVEMENT</div>
+        </div>
+      </div>
+
+      <!-- User Experience -->
+      <div style="border-radius:8px;padding:22px;background:rgba(10,20,40,0.8);border:1px solid rgba(96,165,250,0.15);display:flex;flex-direction:column;">
+        <div class="mono" style="color:rgba(96,165,250,0.6);font-size:10px;letter-spacing:0.2em;margin-bottom:16px;">REASONING QUALITY</div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+          <div style="padding:8px 10px;background:rgba(248,113,113,0.06);border-radius:5px;border-left:3px solid #f87171;">
+            <div class="mono" style="color:rgba(248,113,113,0.7);font-size:9px;letter-spacing:0.1em;">STATELESS</div>
+            <div class="sans" style="color:#f8fafc;font-size:12px;font-weight:500;margin-top:3px;">"Who is this user again?"</div>
+            <div class="mono" style="color:rgba(248,250,252,0.3);font-size:10px;margin-top:2px;">Re-explains goals every session</div>
+          </div>
+          <div style="padding:8px 10px;background:rgba(74,222,128,0.06);border-radius:5px;border-left:3px solid #4ade80;">
+            <div class="mono" style="color:rgba(74,222,128,0.7);font-size:9px;letter-spacing:0.1em;">STATEFUL</div>
+            <div class="sans" style="color:#f8fafc;font-size:12px;font-weight:500;margin-top:3px;">"Building on last session..."</div>
+            <div class="mono" style="color:rgba(248,250,252,0.3);font-size:10px;margin-top:2px;">Picks up exactly where it left off</div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:10px;background:rgba(251,191,36,0
