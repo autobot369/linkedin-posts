@@ -8,23 +8,31 @@ Post text and visuals, versioned together.
 
 ![Format: Markdown](https://img.shields.io/badge/format-markdown-blue) ![One folder per post](https://img.shields.io/badge/layout-one%20folder%20per%20post-8A2BE2) ![Checked before publishing](https://img.shields.io/badge/numbers-checked%20before%20publishing-brightgreen)
 
-[Featured project](#-featured-project) · [How a post is made](#-how-a-post-is-made) · [Post recipe](#-post-recipe) · [House rules](#-house-rules)
+[Latest draft](#-latest-draft) · [Featured project](#-featured-project) · [How a post is made](#-how-a-post-is-made) · [Post recipe](#-post-recipe) · [House rules](#-house-rules)
 
 </div>
 
 ---
+
+## 🔥 Latest draft
+
+> **I checked 100 search keywords for a small tool I could build.**
+>
+> **Zero passed.** 🪦
+
+**[Read the full draft →](posts/2026-12-05_kill-before-build/post.md)** · not yet published on LinkedIn
+
+| 🧪 The idea gate | 🔎 The keyword test |
+|:---:|:---:|
+| <a href="posts/2026-12-05_kill-before-build/idea-gate.png"><img src="posts/2026-12-05_kill-before-build/idea-gate.png" alt="Scorecard for an invented idea: one criterion passes, one fails, four unknown" width="420"></a> | <a href="posts/2026-12-05_kill-before-build/keyword-test.png"><img src="posts/2026-12-05_kill-before-build/keyword-test.png" alt="Keyword test on five invented keywords: all fail, with reasons" width="420"></a> |
+
+<sub>Both screenshots show invented examples, not the 100 keywords. Click to enlarge.</sub>
 
 ## 🚀 Featured project
 
 ### [kill-before-build](https://github.com/autobot369/kill-before-build)
 
 **Kill bad product ideas before you write the code.** The AI finds and reads the evidence. Plain code decides.
-
-<a href="https://github.com/autobot369/kill-before-build">
-  <img src="https://raw.githubusercontent.com/autobot369/kill-before-build/main/docs/idea-gate.png" alt="Scorecard from an invented example: one criterion passes, one fails and four are unknown" width="720">
-</a>
-
-<sub>An invented example from that repo.</sub>
 
 ## 🔁 How a post is made
 
