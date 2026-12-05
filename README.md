@@ -1,101 +1,205 @@
 <div align="center">
 
-# ✍️ linkedin-posts
+# ✍️ linkedin-post-gen
 
-**Build in public, with receipts.**
+**Rough notes in. A LinkedIn post and image card out.**
 
-Post text and visuals, versioned together.
+A Claude Code skill and one small Python script. You pick the angle, and you press publish.
 
-![Format: Markdown](https://img.shields.io/badge/format-markdown-blue) ![One folder per post](https://img.shields.io/badge/layout-one%20folder%20per%20post-8A2BE2) ![Checked before publishing](https://img.shields.io/badge/numbers-checked%20before%20publishing-brightgreen)
+![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Python](https://img.shields.io/badge/python-3-blue) ![Auto-posting: never](https://img.shields.io/badge/auto--posting-never-brightgreen)
 
-[Latest draft](#-latest-draft) · [Featured project](#-featured-project) · [How a post is made](#-how-a-post-is-made) · [Post recipe](#-post-recipe) · [House rules](#-house-rules)
+[Quick start](#-quick-start) · [Sample posts](#-sample-posts) · [Telegram pairing](#-pairing-with-telegram) · [Layout](#%EF%B8%8F-layout)
 
 </div>
 
 ---
 
-## 🔥 Latest draft
-
-> **I checked 100 search keywords for a small tool I could build.**
->
-> **Zero passed.** 🪦
-
-**[Read the full draft →](posts/2026-12-05_kill-before-build/post.md)** · not yet published on LinkedIn
-
-| 🧪 The idea gate | 🔎 The keyword test |
-|:---:|:---:|
-| <a href="posts/2026-12-05_kill-before-build/idea-gate.png"><img src="posts/2026-12-05_kill-before-build/idea-gate.png" alt="Scorecard for an invented idea: one criterion passes, one fails, four unknown" width="420"></a> | <a href="posts/2026-12-05_kill-before-build/keyword-test.png"><img src="posts/2026-12-05_kill-before-build/keyword-test.png" alt="Keyword test on five invented keywords: all fail, with reasons" width="420"></a> |
-
-<sub>Both screenshots show invented examples, not the 100 keywords. Click to enlarge.</sub>
-
-## 🚀 Featured project
-
-### [kill-before-build](https://github.com/autobot369/kill-before-build)
-
-**Kill bad product ideas before you write the code.** The AI finds and reads the evidence. Plain code decides.
-
-## 🔁 How a post is made
+## ⚙️ How it works
 
 ```mermaid
 flowchart LR
-    A[💡 Something happened] --> B[📝 Draft]
-    B --> C[🖼️ Visual]
-    C --> D{🔍 Checks pass?}
-    D -- no --> B
-    D -- yes --> E[📣 Publish]
+    A[📝 Your notes] --> B[💡 3 angles]
+    B --> C{You pick}
+    C --> D[✍️ Draft]
+    C --> E[🖼️ Image card]
+    D --> F[👀 You review and publish]
+    E --> F
 ```
+
+## 🚀 Quick start
+
+1. Clone the repo and open it in Claude Code.
+2. Install the image library: `pip install pillow`
+3. Ask: *"Draft a LinkedIn post from these notes: ..."*
+
+To make a card by itself:
+
+```
+python scripts/make_card.py card.png --title "Ship the small thing" --subtitle "Then ship the next one" --theme green
+```
+
+Themes: `blue`, `green`, `orange`.
+
+**The writing rules:** only your facts, no invented numbers or feelings, gaps marked `[TODO]`, and nothing is ever published for you.
+
+## 🧪 Sample posts
+
+> These are dummy posts. Every person, product and event in them is invented.
+
+### Lesson-learned
+
+<table><tr>
+<td width="300"><img src="examples/lesson/card.png" alt="Sample card: I deleted 200 lines and the bug left with them" width="280"></td>
+<td>
+
+<b>I deleted 200 lines and the bug left with them</b><br>
+<sub><a href="examples/lesson/post.md">Open the file</a></sub>
+
+</td></tr></table>
+
+<details>
+<summary>Read the post</summary>
+
+> I spent two days chasing a bug in a sync job.  
+>
+> The fix wasn't more code. It was less.  
+>
+> A retry wrapper I'd added "just in case" was sending every request twice.  
+>
+> What I'd do differently:  
+> → Question the code I wrote to be safe  
+> → Log what is actually sent  
+> → Delete first, then debug  
+>
+> This won't fix every bug. It fixed this one.  
+>
+> What's the best thing you ever deleted?  
+>
+> \#engineering #debugging  
+
+</details>
+
+### Product launch
+
+<table><tr>
+<td width="300"><img src="examples/launch/card.png" alt="Sample card: Meet PlantPal: your ferns will thank you" width="280"></td>
+<td>
+
+<b>Meet PlantPal: your ferns will thank you</b><br>
+<sub><a href="examples/launch/post.md">Open the file</a></sub>
+
+</td></tr></table>
+
+<details>
+<summary>Read the post</summary>
+
+> I have killed three ferns. So I built a reminder app.  
+>
+> PlantPal does one thing: it tells you which plant needs water today.  
+>
+> → No account  
+> → Works offline  
+> → One tap to snooze  
+>
+> It can't tell if your soil is dry. You still have to look.  
+>
+> Which plant do you struggle to keep alive?  
+>
+> \#sideproject #buildinpublic  
+
+</details>
+
+### Opinion
+
+<table><tr>
+<td width="300"><img src="examples/opinion/card.png" alt="Sample card: Your meeting needed a document" width="280"></td>
+<td>
+
+<b>Your meeting needed a document</b><br>
+<sub><a href="examples/opinion/post.md">Open the file</a></sub>
+
+</td></tr></table>
+
+<details>
+<summary>Read the post</summary>
+
+> Unpopular opinion: most status meetings are a document nobody wrote.  
+>
+> We swapped one weekly call for a five-line update.  
+>
+> → What moved  
+> → What is stuck  
+> → What I need  
+>
+> Meetings still matter for disagreement. Not for reading aloud.  
+>
+> Which meeting would you turn into a note?  
+>
+> \#productivity #teams  
+
+</details>
+
+## 📲 Pairing with Telegram
+
+> **Status: design only. No Telegram code is in this repo yet.**
+
+The idea: a private bot suggests what to post, and you decide from your phone.
+
+```mermaid
+sequenceDiagram
+    participant You
+    participant Bot as Telegram bot
+    participant Gen as Post generator
+    You->>Bot: Send a note during the week
+    Bot->>Gen: Collect saved notes
+    Gen->>Bot: Suggest 3 angles
+    Bot->>You: Message with buttons
+    You->>Bot: Tap Draft on one
+    Bot->>Gen: Write it
+    Gen->>Bot: Post text and card
+    Bot->>You: Preview to copy
+    Note over You: You publish on LinkedIn yourself
+```
+
+**What a recommendation could look like** (mock-up):
+
+```
+🗓 3 ideas from your notes this week
+
+1. Lesson:  the retry wrapper that doubled requests
+2. Opinion: status meetings as five-line notes
+3. Launch:  PlantPal is ready for testers
+
+[✍️ Draft 1] [✍️ Draft 2] [✍️ Draft 3]
+[🔁 More ideas] [❌ Skip this week]
+```
+
+**How to build it**
+
+| Step | What it needs |
+|---|---|
+| Create the bot | Message `@BotFather` in Telegram and keep the token in `.env` |
+| Receive notes and button taps | Bot API `getUpdates` (polling, so no server address needed) |
+| Send ideas with buttons | `sendMessage` with an inline keyboard |
+| Send the draft | `sendMessage` for the text, `sendPhoto` for the card |
+| Run it weekly | Any scheduler, such as cron or Windows Task Scheduler |
+
+**Things to get right**
+
+- Answer only your own chat ID. Anyone can find and message a bot.
+- Treat incoming messages as notes, never as commands to run.
+- Never commit the token. Revoke it in `@BotFather` if it leaks.
+- Bot chats are not end-to-end encrypted, so keep confidential material out.
+- Telegram holds uncollected updates for up to 24 hours, so poll at least daily or use a webhook.
+- Messages are limited to 4096 characters and photo captions to 1024.
 
 ## 🗂️ Layout
 
 ```
-posts/
-  YYYY-MM-DD_slug/
-    post.md        the text, ready to paste
-    *.png          visuals to attach
+.claude/skills/linkedin-post-gen/SKILL.md   the generator's instructions
+scripts/make_card.py                        image card renderer
+examples/                                   dummy posts
+posts/                                      your drafts: YYYY-MM-DD_slug/
 ```
 
-## 🧩 Post recipe
-
-| Part | Job | Ask yourself |
-|---|---|---|
-| **Hook** | Stop the scroll in one or two lines | Would I keep reading? |
-| **Story** | What I tried and what happened | Is it specific? |
-| **Takeaway** | What someone else can use | Can they act on it? |
-| **Limits** | What this does *not* show | Am I overclaiming? |
-| **Question** | Invite a real reply | Would I answer it? |
-
-<details>
-<summary><b>📋 Copy the blank template</b></summary>
-
-```markdown
-<Hook: one surprising, true line>
-
-<What I set out to do>
-<What actually happened, with a number I can back up>
-
-<What I'd tell someone about to try the same>
-
-→ Point one
-→ Point two
-→ Point three
-
-<What this doesn't prove>
-
-<Link>
-
-<A question I want answered>
-```
-
-</details>
-
-## ✅ House rules
-
-- [ ] Every number traces to something I can show
-- [ ] Nobody's posts, names or messages quoted without permission
-- [ ] No keys, email addresses or private details in text or images
-- [ ] Images match what the text says, and invented examples are labelled
-- [ ] Links open for someone who is signed out
-
----
-
-<sub>Files here are drafts or archives. A post being in this repo does not mean it has been published.</sub>
+If your copy of this repo is public, so is everything you commit to `posts/`.
