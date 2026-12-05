@@ -1,3 +1,10 @@
 .env
 __pycache__/
 *.pyc
+
+# bot conversation state and drafts in progress
+state.json
+linkedin_post_gen/.design_last.json
+
+# scratch output of cli.py
+test_output/

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LangGraph Mental Model</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  * { box-sizing: border-box; }
+  #linkedin-card { overflow: hidden; position: relative; }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+  #linkedin-card {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .component-box {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .text-clip {
+    overflow: hidden;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+</style>
+</head>
+<body>
+<div id="linkedin-card" style="width:1080px; height:1080px; background:#0d0d0d; position:relative; overflow:hidden;">
+
+  <!-- Subtle top-left accent bar -->
+  <div style="position:absolute; top:0; left:0; width:6px; height:1080px; background:#f97316;"></div>
+
+  <!-- Top header section -->
+  <div style="position:absolute; top:52px; left:60px; right:60px; overflow:hidden;">
+    <div style="display:flex; align-items:center; gap:18px; margin-bottom:16px;">
+      <!-- LG monogram -->
+      <div style="width:56px; height:56px; background:#f97316; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="font-size:26px; font-weight:900; color:#0d0d0d; letter-spacing:-1px; line-height:1;">LG</span>
+      </div>
+      <div style="overflow:hidden;">
+        <div style="font-size:13px; font-weight:700; color:#f97316; letter-spacing:3px; text-transform:uppercase; line-height:1.2;">Mental Model</div>
+      </div>
+    </div>
+
+    <div class="text-clip" style="font-size:72px; font-weight:900; color:#ffffff; line-height:1.0; letter-spacing:-2px; margin-bottom:14px;">
+      LangGraph is<br/>working memory.
+    </div>
+    <div class="text-clip" style="font-size:36px; font-weight:400; color:#a3a3a3; line-height:1.3; letter-spacing:-0.5px;">
+      Not a graph. A typed state object with routing logic attached.
+    </div>
+  </div>
+
+  <!-- Horizontal rule -->
+  <div style="position:absolute; top:330px; left:60px; right:60px; height:1px; background:#2a2a2a;"></div>
+
+  <!-- Three component boxes -->
+  <div style="position:absolute; top:354px; left:60px; right:60px; display:flex; gap:22px; overflow:hidden;">
+
+    <!-- STATE box -->
+    <div class="component-box" style="flex:1; background:#111111; border:1.5px solid #2a2a2a; border-top:3px solid #f97316; padding:28px 26px 28px 26px;">
+      <!-- Icon: database cylinder -->
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" style="margin-bottom:16px; flex-shrink:0; display:block;">
+        <ellipse cx="22" cy="10" rx="14" ry="5" stroke="#f97316" stroke-width="2.5" fill="none"/>
+        <line x1="8" y1="10" x2="8" y2="34" stroke="#f97316" stroke-width="2.5"/>
+        <line x1="36" y1="10" x2="36" y2="34" stroke="#f97316" stroke-width="2.5"/>
+        <ellipse cx="22" cy="34" rx="14" ry="5" stroke="#f97316" stroke-width="2.5" fill="none"/>
+        <ellipse cx="22" cy="22" rx="14" ry="5" stroke="#f97316" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+      </svg>
+      <div style="font-size:13px; font-weight:700; color:#f97316; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; overflow:hidden;">State</div>
+      <div class="text-clip" style="font-size:40px; font-weight:700; color:#ffffff; line-height:1.15; letter-spacing:-0.5px; margin-bottom:14px;">Typed<br/>object.</div>
+      <div class="text-clip" style="font-size:32px; font-weight:400; color:#a3a3a3; line-height:1.4;">The agent's memory at any given moment.</div>
+    </div>
+
+    <!-- NODES box -->
+    <div class="component-box" style="flex:1; background:#111111; border:1.5px solid #2a2a2a; border-top:3px solid #ffffff; padding:28px 26px 28px 26px;">
+      <!-- Icon: function block f(x) -->
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" style="margin-bottom:16px; flex-shrink:0; display:block;">
+        <rect x="4" y="8" width="36" height="28" rx="3" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+        <line x1="4" y1="20" x2="40" y2="20" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="22" y="35" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="monospace">state</text>
+        <text x="22" y="17" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="monospace">fn()</text>
+      </svg>
+      <div style="font-size:13px; font-weight:700; color:#ffffff; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; overflow:hidden;">Nodes</div>
+      <div class="text-clip" style="font-size:40px; font-weight:700; color:#ffffff; line-height:1.15; letter-spacing:-0.5px; margin-bottom:14px;">Pure<br/>functions.</div>
+      <div class="text-clip" style="font-size:32px; font-weight:400; color:#a3a3a3; line-height:1.4;">Take state in. Do one thing. Return updated state.</div>
+    </div>
+
+    <!-- EDGES box -->
+    <div class="component-box" style="flex:1; background:#111111; border:1.5px solid #2a2a2a; border-top:3px solid #f97316; padding:28px 26px 28px 26px;">
+      <!-- Icon: branching arrows -->
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" style="margin-bottom:16px; flex-shrink:0; display:block;">
+        <circle cx="8" cy="22" r="4" fill="#f97316"/>
+        <line x1="12" y1="22" x2="24" y2="22" stroke="#f97316" stroke-width="2.5"/>
+        <line x1="24" y1="22" x2="24" y2="12" stroke="#f97316" stroke-width="2.5"/>
+        <line x1="24" y1="22" x2="24" y2="32" stroke="#f97316" stroke-width="2.5"/>
+        <line x1="24" y1="12" x2="36" y2="12" stroke="#f97316" stroke-width="2.5"/>
+        <line x1="24" y1="32" x2="36" y2="32" stroke="#f97316" stroke-width="2.5"/>
+        <polygon points="34,8 40,12 34,16" fill="#f97316"/>
+        <polygon points="34,28 40,32 34,36" fill="#f97316"/>
+      </svg>
+      <div style="font-size:13px; font-weight:700; color:#f97316; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; overflow:hidden;">Edges</div>
+      <div class="text-clip" style="font-size:40px; font-weight:700; color:#ffffff; line-height:1.15; letter-spacing:-0.5px; margin-bottom:14px;">Routing<br/>logic.</div>
+      <div class="text-clip" style="font-size:32px; font-weight:400; color:#a3a3a3; line-height:1.4;">Fixed or conditional on what state holds right now.</div>
+    </div>
+
+  </div>
+
+  <!-- Flow arrows between boxes (visual connectors) -->
+  <div style="position:absolute; top:466px; left:416px; overflow:hidden;">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <line x1="2" y1="14" x2="20" y2="14" stroke="#f97316" stroke-width="2.5"/>
+      <polygon points="18,9 26,14 18,19" fill="#f97316"/>
+    </svg>
+  </div>
+  <div style="position:absolute; top:466px; left:735px; overflow:hidden;">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <line x1="2" y1="14" x2="20" y2="14" stroke="#f97316" stroke-width="2.5"/>
+      <polygon points="18,9 26,14 18,19" fill="#f97316"/>
+    </svg>
+  </div>
+
+  <!-- Bottom horizontal rule -->
+  <div style="position:absolute; top:790px; left:60px; right:60px; height:1px; background:#2a2a2a;"></div>
+
+  <!-- Benefits section — two columns -->
+  <div style="position:absolute; top:808px; left:60px; right:60px; display:flex; gap:22px; overflow:hidden;">
+
+    <!-- Left benefit -->
+    <div style="flex:1; overflow:hidden; padding:24px 0 0 0;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px; overflow:hidden;">
+        <!-- Magnifying glass + wrench icon -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="flex-shrink:0;">
+          <circle cx="14" cy="14" r="9" stroke="#f97316" stroke-width="2.5" fill="none"/>
+          <line x1="21" y1="21" x2="32" y2="32" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="10" y1="14" x2="18" y2="14" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+          <line x1="14" y1="10" x2="14" y2="18" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span style="font-size:13px; font-weight:700; color:#f97316; letter-spacing:2px; text-transform:uppercase; overflow:hidden;">Operational Control</span>
+      </div>
+      <div class="text-clip" style="font-size:34px; font-weight:400; color:#d4d4d4; line-height:1.45;">
+        Inspect state → Fix node → Retry from that exact point.
+      </div>
+    </div>
+
+    <!-- Vertical divider -->
+    <div style="width:1px; background:#2a2a2a; flex-shrink:0; margin-top:24px;"></div>
+
+    <!-- Right benefit -->
+    <div style="flex:1; overflow:hidden; padding:24px 0 0 0;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px; overflow:hidden;">
+        <!-- Lightning bolt icon -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="flex-shrink:0;">
+          <polygon points="20,3 8,20 17,20 16,33 28,16 19,16" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span style="font-size:13px; font-weight:700; color:#f97316; letter-spacing:2px; text-transform:uppercase; overflow:hidden;">Real Execution</span>
+      </div>
+      <div class="text-clip" style="font-size:34px; font-weight:400; color:#d4d4d4; line-height:1.45;">
+        Branching on actual data — not prompt instructions.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom branding strip -->
+  <div style="position:absolute; bottom:0; left:0; right:0; height:4px; background:linear-gradient(90deg, #f97316 0%, #f97316 33%, #ffffff 33%, #ffffff 66%, #f97316 66%, #f97316 100%);"></div>
+
+</div>
+</body>
+</html>

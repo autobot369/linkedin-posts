@@ -1,0 +1,6 @@
+anthropic
+requests
+python-dotenv
+playwright
+Pillow
+python-telegram-bot[job-queue]

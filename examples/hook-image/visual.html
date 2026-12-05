@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: transparent; }
+  #linkedin-card { overflow: hidden; }
+  * { box-sizing: border-box; }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap');
+
+  #linkedin-card {
+    width: 1080px;
+    height: 1080px;
+    background: #111110;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 96px 100px 96px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .noise-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+  }
+
+  .accent-bar {
+    width: 64px;
+    height: 6px;
+    background: #E84A2E;
+    margin-bottom: 56px;
+    flex-shrink: 0;
+  }
+
+  .headline {
+    font-size: 96px;
+    font-weight: 900;
+    line-height: 1.0;
+    color: #FFFFFF;
+    letter-spacing: -0.03em;
+    overflow: hidden;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .headline em {
+    font-style: normal;
+    color: #E8A87C;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.10);
+    margin: 60px 0 52px 0;
+    flex-shrink: 0;
+  }
+
+  .secondary {
+    font-size: 52px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    overflow: hidden;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .corner-label {
+    position: absolute;
+    bottom: 68px;
+    right: 96px;
+    font-size: 32px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<div id="linkedin-card">
+
+  <!-- Subtle horizontal rules for texture -->
+  <div class="noise-line" style="top: 200px;"></div>
+  <div class="noise-line" style="bottom: 260px;"></div>
+
+  <!-- SVG: faint broken-chain mark — one link connected, one severed -->
+  <svg
+    style="position:absolute; top: 64px; right: 80px; opacity: 0.13;"
+    width="180" height="180" viewBox="0 0 180 180" fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true">
+    <!-- Top link -->
+    <rect x="54" y="12" width="72" height="36" rx="18" stroke="white" stroke-width="10" fill="none"/>
+    <!-- Connecting segment — broken, gap in middle -->
+    <line x1="90" y1="48" x2="90" y2="72" stroke="white" stroke-width="10" stroke-linecap="round"/>
+    <!-- Gap marker -->
+    <line x1="72" y1="90" x2="108" y2="90" stroke="#E8A87C" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+    <!-- Bottom link — offset, indicating disconnection -->
+    <rect x="54" y="108" width="72" height="36" rx="18" stroke="white" stroke-width="10" fill="none" opacity="0.4"/>
+  </svg>
+
+  <!-- Content block -->
+  <div style="display:flex; flex-direction:column; overflow:hidden; max-height: 880px;">
+    <div class="accent-bar"></div>
+
+    <p class="headline">
+      No API.<br>No MCP.<br>A CSV that flattened<br><em>everything useful</em><br>out of it.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="secondary">The lock-in is quieter here.</p>
+  </div>
+
+  <span class="corner-label">Data portability</span>
+
+</div>
+</body>
+</html>
